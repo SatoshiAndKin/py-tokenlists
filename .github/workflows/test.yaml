@@ -47,7 +47,7 @@ jobs:
           run: pip install '.[test]'
 
         - name: Run Tests
-          run: pytest -m "not fuzzing" -s
+          run: pytest -x -m "not fuzzing" -s
 
     fuzzing:
         runs-on: ubuntu-22.04
@@ -66,7 +66,7 @@ jobs:
           run: pip install '.[test]'
 
         - name: Run Tests
-          run: pytest -m fuzzing --no-cov -s
+          run: pytest -x -m fuzzing --no-cov -s
 
 # Superseded PR validation must not hold runner capacity.
 concurrency:
